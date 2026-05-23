@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>
+    TOURISM WEBSITE
+  </title>
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+
+
+  <link rel="stylesheet"
+  href="style.css">
+
+</head>
+
+<body>
+   
+<div class="login-screen" id="login-screen">
+  <h1 class="website-title">
+    VisitPH Booking
+  </h1>
+
+  <div class="login-box">
+
+    <h3>Please Login to Continue</h3>
+    <br>
+
+    <input
+    type="text"
+    id="username"
+    placeholder="USERNAME">
+
+    <input
+    type="password"
+    id="password"
+    placeholder="PASSWORD">
+
+    <div class="login-buttons">
+
+      <button onclick="login()">
+        LOGIN
+      </button>
+
+      <button onclick="registerUser()">
+        REGISTER
+      </button>
+
+    </div>
+
+  </div>
+
+</div>  
+
+  <section class="hero" id="website">
+
+    <nav>
+
+      <div class>
+       
+      </div>
+
+      <ul class="menu">
+
+      
+        <li onclick="showSection('home')">
+          Home
+        </li>
+
+        <li onclick="showSection('about')">
+          About
+        </li>
+
+        <li onclick="showSection('tourist')">
+          Tourist Gallery
+        </li>
+
+        <li onclick="showSection('map')">
+          Map
+        </li>
+
+        <li onclick="showSection('travel-info')">
+       Travel Info
+        </li>
+
+        <li onclick="showSection('bookings')">
+        My Bookings
+        </li>
+
+        <li onclick="logout()">
+        Logout
+        </li>
+
+        
+
+      </ul>
+
+    </nav>
+
+    <div class="section active"
+    id="home">
+
+      <div class="content">
+
+        <h1 class="main-title">
+
+          Fall In Love With
+
+          <br>
+
+          <span class="yellow">
+            Philippines
+          </span>
+
+        </h1>
+       <br>
+ 
+          Discover breathtaking destinations,
+          rich culture, and unforgettable adventures.
+
+        </p>
+
+      </div>
+
+    </div>
+ 
+    <div class="section"
+    id="about">
+
+      <div class="about-content">
+
+        <img
+        src="Philippine-flag.jpg">
+
+        <div>
+
+          <h2>
+            About Philippines
+          </h2  >
+
+          <p>
+          The Philippines is a tropical country in Southeast Asia known for its beautiful beaches, rich culture, and friendly people. It offers amazing views, exciting adventures, and unforgettable travel experiences for visitors around the world.
+          <br><br>
+         The country is also famous for its colorful traditions, delicious food, and warm hospitality. Whether you want to relax, explore nature, or experience Filipino culture, the Philippines is a perfect place to visit.
+            </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="section"
+    id="tourist">
+
+      <div class="gallery">
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Boracay',
+        'boracay.jpg',
+        'Discover the world-famous island of Boracay, known for its powdery white sand beaches, crystal-clear waters, exciting water activities, and vibrant nightlife. A perfect tropical getaway for tourists from around the world.'
+        )">
+
+          <img src="boracay.jpg">
+
+          <div class="overlay">
+
+            <h3>Boracay</h3>
+
+            <p>White sand beach paradise</p>
+
+          </div>
+        </div>
+
+
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Chocolate Hills',
+        'Chocolate Hills.png',
+        'Visit the breathtaking Chocolate Hills of Bohol, one of the Philippines most iconic natural attractions featuring over a thousand uniquely shaped hills.'
+        )">
+
+          <img src="Chocolate Hills.png">
+
+          <div class="overlay">
+
+            <h3>Chocolate Hills</h3>
+
+            <p>Famous hills in Bohol</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Mayon Volcano',
+        'Mayon.avif',
+        'Experience the beauty of Mayon Volcano, famous for its perfect cone shape, scenic landscapes, and thrilling outdoor adventures.'
+        )">
+
+          <img src="Mayon.avif">
+
+          <div class="overlay">
+
+            <h3>Mayon Volcano</h3>
+
+            <p>Perfect cone volcano</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'El Nido',
+        'El Nidoo.jpg',
+        'Explore the paradise of El Nido with its stunning lagoons, limestone cliffs, white sand beaches, and unforgettable island hopping experiences.'
+        )">
+
+          <img src="El Nidoo.jpg">
+
+          <div class="overlay">
+
+            <h3>El Nido</h3>
+
+            <p>Beautiful beaches and lagoons</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Banaue Rice Terraces',
+        'Banaue Rice Terraces.avif',
+        'Discover the majestic Banaue Rice Terraces, a UNESCO-recognized cultural treasure built by the Ifugao ancestors thousands of years ago.'
+        )">
+
+          <img src="Banaue Rice Terraces.avif">
+
+          <div class="overlay">
+
+            <h3>Banaue Rice Terraces</h3>
+
+            <p>Historic rice terraces</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Intramuros',
+        'Intramuros.webp',
+        'Step into history at Intramuros, the famous walled city in Manila filled with Spanish-era architecture, historical landmarks, and cultural heritage.'
+        )">
+
+          <img src="Intramuros.webp">
+
+          <div class="overlay">
+
+            <h3>Intramuros</h3>
+
+            <p>Historic Spanish-era city</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Siargao',
+        'Siargao.jpg',
+        'Experience the surfing capital of the Philippines, known for its beautiful beaches, clear waters, island adventures, and relaxing tropical atmosphere.'
+        )">
+
+          <img src="Siargao.jpg">
+
+          <div class="overlay">
+
+            <h3>Siargao</h3>
+
+            <p>Surfing capital of PH</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Vigan',
+        'Vigan.webp',
+        'Travel back in time in Vigan, a heritage city famous for its preserved Spanish colonial houses, cobblestone streets, and rich Filipino culture.'
+        )">
+
+          <img src="Vigan.webp">
+
+          <div class="overlay">
+
+            <h3>Vigan</h3>
+
+            <p>Historic Spanish town</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Taal Volcano',
+        'Taal.webp',
+        'Enjoy the scenic beauty of Taal Volcano, one of the worlds smallest active volcanoes surrounded by the peaceful Taal Lake.'
+        )">
+
+          <img src="Taal.webp">
+
+          <div class="overlay">
+
+            <h3>Taal Volcano</h3>
+
+            <p>Famous volcano lake view</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Tagaytay',
+        'Tagaytay.jpg',
+        'Relax in Tagaytay and enjoy its cool climate, delicious local food, and stunning panoramic view of Taal Volcano.'
+        )">
+
+          <img src="Tagaytay.jpg">
+
+          <div class="overlay">
+
+            <h3>Tagaytay</h3>
+
+            <p>Cool weather and scenery</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Hundred Islands National Park',
+        'Hundred Islands.webp',
+        'Explore the beauty of Hundred Islands with exciting island hopping activities, swimming spots, and breathtaking ocean views.'
+        )">
+
+          <img src="Hundred Islands.webp">
+
+          <div class="overlay">
+
+            <h3>Hundred Islands</h3>
+
+            <p>Beautiful island formations</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Puerto Princesa Underground River',
+        'underground-river-tour-puerto-princesa-.jpg',
+        'Discover one of the New 7 Wonders of Nature through an unforgettable underground river adventure surrounded by spectacular rock formations.'
+        )">
+
+          <img src="underground-river-tour-puerto-princesa-.jpg">
+
+          <div class="overlay">
+
+            <h3>Underground River</h3>
+
+            <p>World-famous cave river</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Mount Apo',
+        'Mount Apo.jpg',
+        'Conquer the highest mountain in the Philippines and experience breathtaking views, rich biodiversity, and exciting hiking adventures.'
+        )">
+
+          <img src="Mount Apo.jpg">
+
+          <div class="overlay">
+
+            <h3>Mount Apo</h3>
+
+            <p>Highest mountain in PH</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Sagada',
+        'Sagada.jpg',
+        'Experience the peaceful mountain town of Sagada, famous for its hanging coffins, caves, waterfalls, and beautiful sunrise views.'
+        )">
+
+          <img src="Sagada.jpg">
+
+          <div class="overlay">
+
+            <h3>Sagada</h3>
+
+            <p>Mountain caves and views</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Kawasan Falls',
+        'Kawasan Falls.jpg',
+        'Enjoy the refreshing turquoise waters of Kawasan Falls, one of Cebu most popular attractions for swimming and canyoneering adventures.'
+        )">
+
+          <img src="Kawasan Falls.jpg">
+
+          <div class="overlay">
+
+            <h3>Kawasan Falls</h3>
+
+            <p>Beaches and waterfalls</p>
+
+          </div>
+
+        </div>
+
+        <div class="card"
+
+        onclick="openPopup(
+        'Burnham Park',
+        'Burnham Park.jpg',
+        'Visit Burnham Park, a relaxing destination in Baguio City perfect for boating, biking, picnics, and enjoying the cool mountain weather.'
+        )">
+
+          <img src="Burnham Park.jpg">
+
+          <div class="overlay">
+
+            <h3>Burnham Park</h3>
+
+            <p>Summer capital of PH</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="section"
+    id="map">
+
+      <div class="map-container">
+
+        <h2 class="map-title">
+          🗺️ Explore Tourist Spots
+        </h2>
+
+        <p class="map-subtitle">
+          Click any marker to explore destinations
+        </p>
+
+        <div id="ph-map"></div>
+
+      </div>
+    </div>
+
+<div class="section" id="travel-info">
+
+  <div class="travel-container">
+
+    <h2 class="travel-title">
+      ✈️ Travel Information
+    </h2>
+
+    <p class="travel-subtitle">
+      Helpful information before exploring the Philippines
+    </p>
+
+    <div class="travel-grid">
+
+      <div class="travel-card safety-card">
+
+        <h3>
+          SAFETY TIPS</h3>
+
+        <p>
+          • Keep your valuables safe and secure
+          at all times.
+          <br>
+
+          • Avoid carrying too much cash.
+          <br>
+
+          • Follow local rules and tourism guidelines.
+          <br>
+
+          • Stay updated on weather advisories
+          before traveling.
+          <br>
+
+          • Drink enough water and protect yourself
+          from the sun.
+          <br>
+
+          • Always book tours from trusted operators.
+        </p>
+
+      </div>
+
+      <div class="travel-card currency-card">
+
+        <h3>CURRENCY</h3>
+
+        <p>
+          Philippine Peso (PHP)
+          <br><br>
+
+          • ATMs are available in malls,
+          airports, and tourist areas.
+          <br>
+
+          • Credit and debit cards are accepted
+          in most hotels and restaurants.
+          <br>
+
+          • Small stores and local markets usually
+          prefer cash payments.
+          <br>
+
+          • It’s recommended to carry extra cash
+          when visiting remote islands and provinces.
+        </p>
+
+      </div>
+
+      <div class="travel-card language-card">
+
+        <h3>LANGUAGE</h3>
+
+        <p>
+          Filipino and English are widely spoken
+          throughout the country.
+          <br>
+
+          Most locals can easily communicate
+          with tourists in English,
+          especially in popular destinations.
+          <br><br>
+
+          <strong>Useful Filipino Words:</strong>
+          <br>
+
+          • Hello – Kamusta
+          <br>
+
+          • Thank You – Salamat
+          <br>
+
+          • Yes – Oo
+          <br>
+
+          • No – Hindi
+          <br>
+
+          • Delicious – Masarap
+          <br>
+
+          • How much? – Magkano?
+          <br>
+
+          • Where is…? – Nasaan ang…?
+        </p>
+
+      </div>
+
+      <div class="travel-card etiquette-card">
+
+        <h3>LOCAL ETIQUETTE</h3>
+
+        <p>
+          Filipinos are known for being warm,
+          respectful, and hospitable.
+          <br><br>
+
+          <strong>Remember to:</strong>
+          <br>
+
+          • Say “po” and “opo”
+          when speaking respectfully.
+          <br>
+
+          • Smile and be polite
+          when talking to locals.
+          <br>
+
+          • Respect traditions, customs,
+          and religious places.
+          <br>
+
+          • Ask permission before taking
+          photos of people.
+          <br>
+
+          • Help keep tourist spots clean
+          and beautiful.
+        </p>
+
+      </div>
+
+      <div class="travel-card weather-card">
+
+        <h3>WEATHER</h3>
+
+        <p>
+          The Philippines has a tropical climate
+          with sunny beaches and warm temperatures
+          all year round.
+          <br><br>
+
+          <strong>Main Seasons:</strong>
+          <br><br>
+
+          • Dry Season (Nov–May) – Best time for
+          island hopping, beach trips, and
+          outdoor adventures.
+          <br>
+
+          • Rainy Season (Jun–Oct) – Expect
+          occasional heavy rains and typhoons.
+          <br>
+
+          • Cool Season (Dec–Feb) – Cooler weather
+          in mountain areas like Baguio and Tagaytay.
+          <br><br>
+
+          <strong>Travel Tip:</strong>
+          <br>
+
+          Bring light clothes, sunscreen,
+          sunglasses, and always stay hydrated.
+        </p>
+
+      </div>
+
+      <div class="travel-card food-card">
+
+        <h3> LOCAL FOODS TO TRY</h3>
+
+        <p>
+          Try famous Filipino foods during your trip.
+        </p>
+
+        <div class="food-images">
+
+          <div class="food-item">
+
+            <img src="Adobo.jpg">
+
+            <p>Adobo</p>
+
+          </div>
+
+          <div class="food-item">
+
+            <img src="Sinigang.jpg">
+
+            <p>Sinigang</p>
+
+          </div>
+
+          <div class="food-item">
+
+            <img src="Lechon.webp">
+
+            <p>Lechon</p>
+
+          </div>
+
+          <div class="food-item">
+
+            <img src="Halo Halo.webp">
+
+            <p>Halo-Halo</p>
+
+          </div>
+
+          <div class="food-item">
+
+            <img src="pancit.jpg">
+
+            <p>Pancit</p>
+
+          </div>
+
+          <div class="food-item">
+
+            <img src="lumpia.jpg">
+
+            <p>Lumpia</p>
+
+          </div>
+
+          <div class="food-item">
+
+            <img src="Sisig.jpg">
+
+            <p>Sisig</p>
+
+          </div>
+
+          <div class="food-item">
+
+            <img src="Bulalo.jpg">
+
+            <p>Bulalo</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+  </div>
+
+</div>
+
+    </div>
+
+</div>
+
+    </div>
+
+    <div class="section" id="bookings">
+
+  <div class="travel-container">
+
+    <h2 class="travel-title">
+      My Bookings
+    </h2>
+
+    <p class="travel-subtitle">
+      Your booked tourist destinations
+    </p>
+
+    <div id="booking-list">
+
+      <div class="travel-card">
+
+        <p>No bookings yet.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+  </section>
+
+  <div class="popup"
+  id="popup">
+
+    <div class="popup-content">
+
+      <span class="close"
+      onclick="closePopup()">
+
+        ×
+
+      </span>
+
+      <img
+      id="popup-img"
+      src="">
+
+      <div class="popup-text">
+
+        <h1 id="popup-title">
+          Tourist Spot
+        </h1>
+
+        <p id="popup-desc">
+          Tourist description here
+        </p>
+
+        <button class="book-btn">
+          Book Now
+        </button>
+
+ <div class="booking-form" id="booking-form">
+
+  <h3>Travel Booking Form</h3>
+
+  <input
+  type="text"
+  id="fullname"
+  placeholder="Full Name">
+
+  <input
+  type="date"
+  id="travel-date">
+
+  <input
+  type="number"
+  id="guests"
+  placeholder="Number of Guests">
+
+
+  <button
+  class="submit-booking"
+  onclick="submitBooking()">
+
+    Confirm Booking
+
+  </button>
+
+</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+
+    <p>
+      © Philippines Tourism Website | GROUP 5
+    </p>
+
+  </div>
+
+  <script
+  src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js">
+  </script>
+
+  <script src="index.js"></script>
+
+</body>
+</html>
